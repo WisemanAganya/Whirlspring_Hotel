@@ -1,19 +1,22 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Amenities from './components/Amenities';
-import Rooms from './components/Rooms';
-import AdminDashboard from './components/AdminDashboard';
-import Dining from './components/Dining';
-import VoucherSystem from './components/VoucherSystem';
-import Events from './components/Events';
-import Transportation from './components/Transportation';
-import SpecialOffers from './components/SpecialOffers';
-import Location from './components/Location';
-import InfoCenter from './components/InfoCenter';
-import Loyalty from './components/Loyalty';
+import LoadingScreen from './components/LoadingScreen';
+
+const Navbar = lazy(() => import('./components/Navbar'));
+const Hero = lazy(() => import('./components/Hero'));
+const About = lazy(() => import('./components/About'));
+const Amenities = lazy(() => import('./components/Amenities'));
+const Rooms = lazy(() => import('./components/Rooms'));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const Dining = lazy(() => import('./components/Dining'));
+const VoucherSystem = lazy(() => import('./components/VoucherSystem'));
+const Events = lazy(() => import('./components/Events'));
+const Transportation = lazy(() => import('./components/Transportation'));
+const SpecialOffers = lazy(() => import('./components/SpecialOffers'));
+const Location = lazy(() => import('./components/Location'));
+const InfoCenter = lazy(() => import('./components/InfoCenter'));
+const Loyalty = lazy(() => import('./components/Loyalty'));
+
 import './App.css';
 
 import { Globe, Camera, Send, Share2, ArrowRight } from 'lucide-react';
@@ -107,14 +110,25 @@ function App() {
   return (
     <Router>
       <div className="App">
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/admin/*" element={<AdminDashboard />} />
-        </Routes>
+        <Suspense fallback={<LoadingScreen />}>
+          <Routes>
+            <Route path="/" element={
+              <Suspense fallback={<LoadingScreen />}>
+                <LandingPage />
+              </Suspense>
+            } />
+            <Route path="/admin/*" element={
+              <Suspense fallback={<LoadingScreen />}>
+                <AdminDashboard />
+              </Suspense>
+            } />
+          </Routes>
+        </Suspense>
       </div>
     </Router>
   );
 }
+
 
 export default App;
 

@@ -23,12 +23,16 @@ const About = () => {
             <img 
               src="/assets/legacy%20of%20luxy%20&%20comfort/lc1.PNG" 
               alt="Luxury Interior" 
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="img-small img-hover-zoom glass-border">
             <img 
               src="/assets/legacy%20of%20luxy%20&%20comfort/lc2.PNG" 
               alt="Hotel Detail" 
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="experience-badge glass-card">

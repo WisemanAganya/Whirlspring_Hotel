@@ -82,7 +82,7 @@ const Dining = () => {
                 whileHover={{ scale: 1.02 }}
               >
                 <div className="menu-card-img img-hover-zoom">
-                  <img src={item.image} alt={item.name} />
+                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                 </div>
                 <div className="menu-info">
                   <span className="menu-category">{item.category}</span>

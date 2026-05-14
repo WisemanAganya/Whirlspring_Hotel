@@ -85,7 +85,7 @@ const Rooms = () => {
               transition={{ delay: index * 0.2 }}
             >
               <div className="room-image-container img-hover-zoom">
-                <img src={room.image} alt={room.title} />
+                <img src={room.image} alt={room.title} loading="lazy" decoding="async" />
                 <div className="room-price-tag">
                   <span className="currency">KSH</span>
                   <span className="amount">{room.price}</span>
